@@ -4,6 +4,10 @@ on:
   push:
     branches: [master]
 
+permissions:
+  id-token: write
+  contents: read
+
 env:
   AWS_REGION: ap-south-2
   ECR_REPOSITORY: project3-fastapi
