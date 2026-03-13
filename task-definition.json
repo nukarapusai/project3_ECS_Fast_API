@@ -1,18 +1,21 @@
 {
- "family": "project3-task",
- "networkMode": "awsvpc",
- "requiresCompatibilities": ["FARGATE"],
- "cpu": "256",
- "memory": "512",
- "containerDefinitions": [
-   {
-     "name": "fastapi-app",
-     "image": "IMAGE_PLACEHOLDER",
-     "portMappings": [
-       {
-         "containerPort": 8000
-       }
-     ]
-   }
- ]
+  "family": "project3-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::170542423661:role/ECSTaskExecutionRoleprojec3",
+  "containerDefinitions": [
+    {
+      "name": "fastapi-app",
+      "image": "IMAGE_PLACEHOLDER",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  ]
 }
